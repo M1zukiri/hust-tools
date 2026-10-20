@@ -16,10 +16,10 @@ python main.py
 1. **申请高德地图 API Key**（Web 服务）\
    访问 https://lbs.amap.com/ → 控制台 → 创建应用 → 获取 Key
 
-2. **在代码中填入 Key**\
-   打开 `main.py`，找到第 252 行，填入你的 Key：
-   ```python
-   AMAP_KEY = "你的高德Web服务Key"
+2. **设置环境变量 `AMAP_KEY`**\
+   程序从环境变量读取 Key，不要把 Key 写进代码：
+   ```powershell
+   $env:AMAP_KEY = "你的高德Web服务Key"
    ```
 
 3. **修改搜索关键词**\

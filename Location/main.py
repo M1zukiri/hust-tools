@@ -1,4 +1,5 @@
 import math
+import os
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import List, Dict, Optional, Tuple
@@ -248,11 +249,11 @@ class FuzzyLocationEngine:
 
 
 if __name__ == "__main__":
-    # 【重要】请在这里填入你申请的高德 Web服务 Key
-    AMAP_KEY = "0d897626ef902be828e71678b9d849c6"
+    # 高德 Web 服务 Key：从环境变量 AMAP_KEY 读取，不要硬编码进仓库
+    AMAP_KEY = os.environ.get("AMAP_KEY", "")
     
     if AMAP_KEY == "":
-        print("请先在代码中填入高德地图 API Key！")
+        print("请先设置环境变量 AMAP_KEY（高德 Web 服务 Key）！")
     else:
         # 1. 实例化真实的数据提供者
         real_provider = AmapServiceProvider(api_key=AMAP_KEY)

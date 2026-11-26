@@ -30,10 +30,21 @@
 | `Tree_maker` | 生成目录树文本 | `python tree_maker.py -d <深度>` |
 | `Pdf_Tool` | PDF 页面提取 / 合并 / 图片转 PDF | `python pdf_tool.py <extract\|merge\|convert> ...` |
 | `bilidown` | B 站视频 / 音频下载（v1.1 登录 + 会员清晰度档位） | `python bilidown.py <链接>` |
+| `qmc_convert` | QQ 音乐 mflac/mgg 转 FLAC/OGG | `python qmc_tool.py <文件或文件夹>` |
 
 `Gal_Extractor` 已迁出到 `M1zukiri/Gal-Extractor`，不在本仓库维护。
 
 ## 进度记录
+
+### 2026-11-26
+
+- 完成：新增 `qmc_convert`（QQ 音乐 QMC1/QMC2 解密）。EncV2 / QTag / V1 尾部离线可解；
+  musicex 尾部（QQ 音乐 ≥ 19.57）通过读取运行中客户端进程的 authst 调用官方
+  `music.vkey.GetEVkey` 获取 ekey。
+- 验证：`qmc_decrypt.py selftest` 8 项全部通过（对照 qmc-decoder 的测试向量）；实测 575 个
+  加密文件成功 533（152 离线 + 381 走 API），输出 473 FLAC + 60 OGG，头部校验 0 异常；
+  GBK 控制台下 exit 0，无 UnicodeEncodeError。
+- 已知限制：42 个文件因歌曲在服务器端换源/重新上架，旧 songmid 已失效，无法取得对应 ekey。
 
 ### 2026-10-20
 

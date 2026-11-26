@@ -1,4 +1,4 @@
-﻿@echo off
+@echo off
 title hust-tools 环境自动配置
 chcp 65001 >nul
 setlocal enabledelayedexpansion
@@ -230,6 +230,7 @@ echo   可选组件 (跳过不影响基础功能)
 echo =============================================
 call :info "File_2_md GUI:  pip install PyQt6"
 call :info "File_2_md OCR:   pip install pytesseract easyocr pandas PyMuPDF"
+call :info "qmc_convert 加速: pip install numpy numba"
 call :warn "Tesseract OCR 引擎:  https://github.com/UB-Mannheim/tesseracht/wiki"
 
 where dotnet >nul 2>&1
